@@ -45,7 +45,8 @@ information in screenshots. Do not include omitted sensitive details even in the
 review notes. Don’t generate an image and label it as a real project photo.
 If permission is uncertain, leave the asset out and note that approval is needed.
 
-Keep body paragraphs short. If you cannot verify something, omit it from the
+Keep body paragraphs short. The section lengths below are targets, not quotas.
+Use the shorter end for simple projects. Never pad a section to hit a count. If you cannot verify something, omit it from the
 public text and note what still needs confirmation at the bottom. Distinguish a
 design target from a measured result. Keep the review notes out of the site.
 Delete these instructions from your completed return file.
@@ -54,16 +55,16 @@ Delete these instructions from your completed return file.
 # Project title
 
 ## The challenge
-Describe what needed to work, who it was for if public, and one constraint that mattered.
+**25–50 words, one short paragraph.** Describe what needed to work, who it was for if public, and one constraint that mattered.
 
 ## The process
-Briefly explain the steps I took and one decision I made. Include what I personally did naturally in the narrative, without a separate role section.
+**100–160 words, usually two or three short paragraphs.** This is the longest section. Explain the steps I took, one significant decision or tradeoff, and what I changed along the way. Include what I personally did without a separate role section.
 
 ## Results
-Use **Results** for a demonstrated outcome or **Data** for a useful measurement, comparison, or table. Omit this section if there’s nothing meaningful to report. Keep measured results separate from estimates and targets.
+**75–130 words, or a compact table with a short explanation.** Keep this a little shorter than The process (roughly 75–85% of its length), and longer than The challenge when there’s enough to report. Use **Results** for a demonstrated outcome or **Data** for a useful measurement, comparison, or table. Omit this section if there’s nothing meaningful to report. Keep measured results separate from estimates and targets.
 
 ## What’s next
-Name one next step or what I would change. If there isn’t one, write “Not applicable.”
+**15–35 words, one or two sentences.** Name one next step or what I would change. If there isn’t one, write “Not applicable.”
 
 ## Review notes (not published)
 - Evidence: approved public links or short source labels for factual claims.
