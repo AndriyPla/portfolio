@@ -35,13 +35,17 @@ Fill in the metadata:
 - Do not add a Role, Status, or Result summary to a project page. The separate
   Activities / Experience format can have a Role field later.
 - public_links: list of {label, url}; only approved or clearly official links.
-- photos: list of {file, section, after_paragraph, alt, caption, credit, cover}.
+- photos: list of {file, section, after_paragraph, placement, alt, caption, credit, cover}.
   Use the exact filename of the separately attached image.
 - section: challenge | process | results. Use challenge only when a photo
   clarifies the problem. Use results for either the Results or Data heading.
-- after_paragraph: one-based paragraph number within that section; use null to
-  place the photo after the whole section. Place each image near the text it
+- after_paragraph: use 0 for immediately after the heading, a one-based
+  paragraph number for inline placement, or null for the end of the section. Place each image near the text it
   explains. Do not collect all images in a separate sidebar.
+- placement: auto | left | right | block. Use auto for most photos; alternate
+  sides as needed on wide screens. Use block for charts, drawings, or photos
+  that need more room. All images stack between paragraphs on narrow screens.
+  Leave enough relevant prose after a floated photo for text to wrap.
 - alt describes what’s visible. Use one short sentence for the caption to
   point out what matters. credit can be null if unknown; never assume permission.
 - cover: true for at most one image. Marks the gallery thumbnail, not a required
