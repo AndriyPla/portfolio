@@ -31,13 +31,21 @@ Fill in the metadata:
 - tools: list specific software, equipment, or materials actually used.
 - skills: optional; include a short list only when the write-up demonstrates a
   notable technique. Use [] instead of buzzwords or generic soft skills.
+  Show Tools and any Skills as compact rows above the write-up.
 - Do not add a Role, Status, or Result summary to a project page. The separate
   Activities / Experience format can have a Role field later.
 - public_links: list of {label, url}; only approved or clearly official links.
-- photos: list of {file, alt, caption, credit, cover}; use the exact filename
-  of the separately attached image. alt describes what's visible; caption says
-  why it matters. credit can be null if unknown, but do not assume permission.
-  cover: true for at most one photo. Leave photos: [] if none are cleared.
+- photos: list of {file, section, after_paragraph, alt, caption, credit, cover}.
+  Use the exact filename of the separately attached image.
+- section: challenge | process | results. Use challenge only when a photo
+  clarifies the problem. Use results for either the Results or Data heading.
+- after_paragraph: one-based paragraph number within that section; use null to
+  place the photo after the whole section. Place each image near the text it
+  explains. Do not collect all images in a separate sidebar.
+- alt describes what’s visible. Use one short sentence for the caption to
+  point out what matters. credit can be null if unknown; never assume permission.
+- cover: true for at most one image. Marks the gallery thumbnail, not a required
+  hero image on the project page. Leave photos: [] if none are cleared.
 
 Only include photos and details cleared for public use. Leave out unpublished
 company work, internal CAD, personal contact details, credentials, and identifying
