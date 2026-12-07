@@ -1,13 +1,13 @@
 ---
-schema: portfolio-project-v1
+schema: portfolio-project-v2
 title: null
 slug: null
 category: null
-status: null
 date: null
-role: null
 summary: null
 tags: []
+tools: []
+skills: []
 featured: false
 public_links: []
 photos: []
@@ -17,7 +17,7 @@ photos: []
 AGENT HANDOFF
 Use this file as the template for ONE project for Andriy Plakosh’s portfolio.
 Return the completed Markdown file as <slug>.md and attach the original approved
-images separately. Keep the front matter keys and body headings as written.
+images separately. Keep the front matter keys and body headings as written, except for the optional Results / Data section.
 Write in Andriy’s first-person voice: direct, specific, and grounded in what he
 actually did. Separate his work from the team’s work. Do not add unconfirmed
 skills, awards, numbers, results, quotes, completion dates, or ownership claims.
@@ -25,10 +25,14 @@ skills, awards, numbers, results, quotes, completion dates, or ownership claims.
 Fill in the metadata:
 - title: short display title; slug: lowercase, hyphen-separated, stable.
 - category: Robotics | Mechanical Design | Software | Infrastructure | Other.
-- status: Planned | In progress | Completed | Maintained.
-- date: quoted YYYY or YYYY-MM, or null if unknown; role: one clear phrase.
+- date: quoted YYYY or YYYY-MM, or null if unknown.
 - summary: one sentence (about 25 words), for the gallery card.
-- tags: 2–5 specific tools or skills; featured: leave false unless Andriy asks.
+- tags: broad gallery labels; featured: leave false unless Andriy asks.
+- tools: list specific software, equipment, or materials actually used.
+- skills: optional; include a short list only when the write-up demonstrates a
+  notable technique. Use [] instead of buzzwords or generic soft skills.
+- Do not add a Role, Status, or Result summary to a project page. The separate
+  Activities / Experience format can have a Role field later.
 - public_links: list of {label, url}; only approved or clearly official links.
 - photos: list of {file, alt, caption, credit, cover}; use the exact filename
   of the separately attached image. alt describes what's visible; caption says
@@ -52,14 +56,11 @@ Delete these instructions from your completed return file.
 ## The challenge
 Describe what needed to work, who it was for if public, and one constraint that mattered.
 
-## My role
-Say what I owned, designed, built, or tested, and what teammates handled.
+## The process
+Briefly explain the steps I took and one decision I made. Include what I personally did naturally in the narrative, without a separate role section.
 
-## What I built
-Describe the design or system and one specific choice I made. Explain why I chose it or what I tried first.
-
-## What happened
-Describe what I tested, observed, or delivered. Label results as measured, estimated, or planned where relevant. If the project is still underway, say what actually works so far.
+## Results
+Use **Results** for a demonstrated outcome or **Data** for a useful measurement, comparison, or table. Omit this section if there’s nothing meaningful to report. Keep measured results separate from estimates and targets.
 
 ## What’s next
 Name one next step or what I would change. If there isn’t one, write “Not applicable.”
