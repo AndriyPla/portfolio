@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Our front-to-back robot held blocks on a continuous indexer, then added a mecanum first stage to center blocks for the lower goal."><title>Front-to-Back / Ruiguan | Andriy Plakosh</title><link rel="stylesheet" href="../../vex.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="dark"><div class="wrap nav"><a class="label" href="../../index.html">AP / Build log</a><a href="../../vex-push-back.html#projects">All projects</a></div><div class="wrap hero"><span class="label demo">V3 · VEX V5 Robotics · November–December 2025</span><h1>Front-to-Back / Ruiguan</h1><p class="intro">Our front-to-back robot held blocks on a continuous indexer, then added a mecanum first stage to center blocks for the lower goal.</p></div></header><main class="wrap" id="content"><article class="reading" aria-label="Project write-up"><dl class="project-meta"><div><dt>Tools</dt><dd>V5 Brains, tank tread, framing square, polycarbonate, standoffs, mecanum wheels</dd></div><div><dt>Skills</dt><dd>Drivetrain repeatability checks, motor power measurement, intake vectoring</dd></div></dl><nav class="contents-nav" aria-label="On this page"><a href="#challenge">The challenge</a><a href="#process">The process</a><a href="#results">Results</a><a href="#next">What’s next</a></nav><section class="step" id="challenge"><h2>The challenge</h2><p>The Hopper robot carried plenty of blocks, but every score depended on moving them back out of the basket and into the rollers. Our November review also called out inconsistent color sorting, autonomous runs, slow intake, and ineffective match descoring. We wanted a lighter layout that could score sooner, fit beside the long goal, and hold alignment when another robot made contact. With fewer opportunities to build together during school, we wanted the entire machine modeled before assembly. [pp. 109–110]</p>
+</section><section class="step" id="process"><h2>The process</h2><div class="substep"><h3>November: Choosing a continuous block path</h3><p>We compared the Front-to-Back, Hopper, and 4-bar Lift designs. The recorded scores were 53, 45, and 40. The Hopper retained the advantage in reserve capacity. The 4-bar offered fast unloading and access under the long goals, with concerns about tipping and the need to turn around after collecting match loads. The Ruiguan concept gave us front collection, rear scoring, and room to consider both front and side descoring. The continuous path let us store blocks on the same mechanism that would drive them into the goal. We accepted less storage and tighter packaging around the goal interface in exchange for a shorter route from pickup to scoring. [pp. 110–114]</p>
+<p>We planned a 66 W drivetrain and a 22 W indexer because the continuous system could share power instead of requiring independent control of multiple scoring stages and a hopper. On November 10, the team selected the 600 RPM, 2.75-inch-wheel concept again. We evaluated a chassis-mounted pivot, a pivot mounted at the second stage, and a fixed intake. The chassis pivot gave us the low and stable pivot point we wanted even though power routing would be harder. For the outtake we compared fixed, bouncing, and powered hoods. We selected the powered concept for release control and repeatability. The power split and hood choice were design decisions. The notebook has no complete final motor or hood inventory. [pp. 114–126]</p>
+<figure class="ruiguan-tradeoff"><h4>Why change how the robot stored blocks?</h4><dl><div><dt>Hopper / Basket</dt><dd>Pick up → store in a separate basket → feed back into the rollers → score.</dd></div><div><dt>Front-to-Back</dt><dd>Pick up → hold on the powered indexer → score straight from the same path.</dd></div></dl><figcaption class="caption">Removing the transfer back out of storage simplified scoring, but left less room to hold blocks. Design comparison, pp. 110–114.</figcaption></figure></div><div class="substep"><h3>November: Modeling the robot and squaring the reused chassis</h3><p>I recorded our November build schedule from the drive through intake stages, accessories, and programming. We built a standoff-braced superstructure to carry the subsystem mounts. We reused the Basket robot’s chassis, which was already worn from competition. We replaced damaged cross-braces and bearings, changed cross-brace positions to fit the new frame, and removed the 2-inch front support omnis to make space for the superstructure and future intake-funnel mounts. This let us change the game-piece path while keeping a drivetrain we already understood. [pp. 127–129]</p>
+<div class="visual-pair photo-right"><figure class="inline-figure "><a href="../../assets/v3/p128-superstructure.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Side CAD view of the framed robot with blocks along the sloped indexer"><img src="../../assets/v3/p128-superstructure.webp" width="865" height="629" alt="Side CAD view of the framed robot with blocks along the sloped indexer" loading="lazy" decoding="async"></a><figcaption class="caption">The superstructure supported a continuous path through the robot. Notebook p. 128.</figcaption></figure><figure class="inline-figure "><a href="../../assets/v3/p129-reused-chassis.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Isometric CAD view of the drivetrain carried over from V2"><img src="../../assets/v3/p129-reused-chassis.webp" width="950" height="650" alt="Isometric CAD view of the drivetrain carried over from V2" loading="lazy" decoding="async"></a><figcaption class="caption">The team reused the chassis and changed its bracing and mounting clearances. Notebook p. 129.</figcaption></figure></div><figure class="inline-figure photo-left"><a href="../../assets/v3/p130-drive-repeatability-route.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Field diagram used for the autonomous drivetrain loop"><img src="../../assets/v3/p130-drive-repeatability-route.webp" width="577" height="579" alt="Field diagram used for the autonomous drivetrain loop" loading="lazy" decoding="async"></a><figcaption class="caption">A fixed route gave the team a repeatable check before and after squaring the rails. Notebook p. 130.</figcaption></figure><p>I documented the drivetrain check because repeated driving by hand made it hard to tell whether a drift came from the robot or from the driver. We ran an autonomous loop around the field, starting each run from the same position and checking where it finished. Four runs led us to inspect the frame. We found the drive rails were skewed, squared them using a framing square, and repeated the route four times. [p. 130]</p>
+</div><div class="substep"><h3>November 25: Testing the tank-tread indexer</h3><p>We built the intake and outtake as one long indexing path. Packaging the pivot exactly as modeled proved difficult, so the physical build used steel plates at the sides of the superstructure to brace the floating pivot against cantilever loads. Tank tread ran along the frame and held blocks in the powered path. The build entry describes around eight blocks before the motors started to stall. Eight is the approximate loaded limit of the tested configuration, with no verified match capacity. [p. 131]</p>
+<div class="visual-pair photo-right"><figure class="inline-figure "><a href="../../assets/v3/p131-indexer-cad.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Oblique CAD view of the continuous intake and elevated rear outtake"><img src="../../assets/v3/p131-indexer-cad.webp" width="592" height="569" alt="Oblique CAD view of the continuous intake and elevated rear outtake" loading="lazy" decoding="async"></a><figcaption class="caption">The CAD view shows the indexer spanning the height of the superstructure. Notebook p. 131.</figcaption></figure><figure class="inline-figure "><a href="../../assets/v3/p131-indexer-built.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Side photo of the built frame and sloped tank-tread indexer"><img src="../../assets/v3/p131-indexer-built.webp" width="461" height="615" alt="Side photo of the built frame and sloped tank-tread indexer" loading="lazy" decoding="async"></a><figcaption class="caption">The physical build needed additional bracing around the intake pivot. Notebook p. 131.</figcaption></figure></div><p>I recorded another power-draw test using the Brain’s motor menu. Here we used two Brains, one for each intake motor, and averaged across their readings. At the upper end the motors were drawing close to their nominal rating. We chose to turn the mechanism on for collecting or scoring and keep it stopped while holding a load. I also documented the control program that grouped the piston positions and motor actions behind intake and outtake buttons. We set the controls with the driver present so that he could practice the actual actions used in play. [pp. 132, 135]</p>
+</div><div class="substep"><h3>Before December 13: Iterating on the loader scraper</h3><figure class="inline-figure photo-left"><a href="../../assets/v3/p133-scraper-motion.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Two-position diagram of the pivoting polycarbonate scraper at a loader"><img src="../../assets/v3/p133-scraper-motion.webp" width="827" height="339" alt="Two-position diagram of the pivoting polycarbonate scraper at a loader" loading="lazy" decoding="async"></a><figcaption class="caption">Contact with the tube rotated the scraper inward for pickup. Notebook p. 133.</figcaption></figure><p>Our loader scraper was a polycarbonate piece that pivoted at the center. It started angled outward and rode against the tube, which rotated the piece inward so blocks would fall toward the intake. Testing exposed three problems. The scraper hit the bottom lip, so we shortened it. It could stay sloped inward on exit, so we used bands to return it to the resting position. The gap under the top of the tube also trapped blocks, so we changed the scraper angle. The scraper could work at the practice loader and still fail the inspection envelope on the assembled robot. At North Forsyth it exceeded the size constraint and we removed it before competing. That took away our intended match-loading and loader-clearance options and forced a Skills route change. [pp. 133–137]</p>
+</div><div class="substep"><h3>December 13–15: Testing in competition and tracing failures</h3><figure class="inline-figure photo-right"><a href="../../assets/v3/p138-first-stage-rework.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Oblique photo of the front intake and lower section of the indexer frame"><img src="../../assets/v3/p138-first-stage-rework.webp" width="615" height="469" alt="Oblique photo of the front intake and lower section of the indexer frame" loading="lazy" decoding="async"></a><figcaption class="caption">This build view accompanies the plan to support the pivot from the indexer frame. Notebook p. 138.</figcaption></figure><p>The team could win matches on field blocks and reported quick descoring, but the intake chain broke repeatedly. The wide pickup was also working against us at the narrow lower center goal. When the block emerged far off center, it could leave the intake to one side of the opening. The post-event notes linked some jams and high power draw to shaft misalignment after contact. Standoffs and pillow bearings could twist under impact, pushing the drive shafts out of alignment. Our December 15 plan extended the indexer superstructure down to the first shaft and used that frame as a mount for the first-stage pivot. That entry sets out the redesign intent. It doesn't document a repeat impact test or a quantified change in chain life. [pp. 136–138]</p>
+</div><div class="substep"><h3>December 20: Centering blocks with mecanum rollers</h3><figure class="inline-figure photo-left"><a href="../../assets/v3/p140-mecanum-first-stage.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Front close-up of the robot with angled mecanum rollers at the intake"><img src="../../assets/v3/p140-mecanum-first-stage.webp" width="1024" height="768" alt="Front close-up of the robot with angled mecanum rollers at the intake" loading="lazy" decoding="async"></a><figcaption class="caption">The mirrored mecanum rollers guide blocks inward while preserving the wide pickup. Notebook p. 140.</figcaption></figure><p>We looked at mecanum rollers used to center game pieces in other robot intakes. An angled roller produces a sideways component as well as motion along the normal feed direction. Arranged as a mirrored pair, the side components move off-center blocks inward from opposite sides. On December 20 we documented the added shaft beside the existing first stage, with a mecanum wheel on each side. We kept the two-block-wide opening for field pickup and used the vectoring action to guide blocks toward the lower goal. [pp. 139–140]</p>
+</div></section><section class="step" id="results"><h2>Results</h2><div class="substep"><h3>Chassis repeatability</h3><p>We diagnosed frame skew after the first four autonomous loops. After squaring the rails, the chassis returned to the same spot on all four repeat runs by observation. That was a visual return-to-start check, not a measured position or heading error. [p. 130]</p>
+</div><div class="substep"><h3>Indexer motor draw, November 25</h3><p>With four blocks, the mean reading was <strong>6.66 W</strong>; at seven it was <strong>10.66 W</strong>, and at eight it was <strong>10.92 W</strong>. Approaching the 11 W rating helped explain why we ran the indexer only when collecting or scoring. These are readings averaged across the two motors, not the total for the indexer.</p>
+<figure class="chart"><div class="chart-title">Mean indexer motor draw by load</div><svg viewBox="0 0 390 208" role="img" aria-label="Mean indexer motor draw by load. Exact values in trial table." xmlns="http://www.w3.org/2000/svg"><g font-family="system-ui,sans-serif" font-size="12" fill="#333"><path d="M55 168H370" stroke="#d0d0d0"/><text x="47" y="172" text-anchor="end">0</text><path d="M55 135.25H370" stroke="#d0d0d0"/><text x="47" y="139.25" text-anchor="end">3</text><path d="M55 102.5H370" stroke="#d0d0d0"/><text x="47" y="106.5" text-anchor="end">6</text><path d="M55 69.75H370" stroke="#d0d0d0"/><text x="47" y="73.75" text-anchor="end">9</text><path d="M55 37H370" stroke="#d0d0d0"/><text x="47" y="41" text-anchor="end">12</text><path d="M55 37V168H370" fill="none" stroke="#777"/><text x="55" y="23">Power (W)</text><text x="212" y="205" text-anchor="middle">Blocks in indexer</text><polyline points="55.0,138.7 100.0,126.7 145.0,111.7 190.0,95.3 235.0,76.5 280.0,61.5 325.0,51.6 370.0,48.8" stroke="#252525" stroke-width="2.3" fill="none"/><circle cx="55.0" cy="138.7" r="3.8" fill="#252525"/><text x="55.0" y="185" text-anchor="middle">1</text><circle cx="100.0" cy="126.7" r="3.8" fill="#252525"/><text x="100.0" y="185" text-anchor="middle">2</text><circle cx="145.0" cy="111.7" r="3.8" fill="#252525"/><text x="145.0" y="185" text-anchor="middle">3</text><circle cx="190.0" cy="95.3" r="3.8" fill="#252525"/><text x="190.0" y="185" text-anchor="middle">4</text><circle cx="235.0" cy="76.5" r="3.8" fill="#252525"/><text x="235.0" y="185" text-anchor="middle">5</text><circle cx="280.0" cy="61.5" r="3.8" fill="#252525"/><text x="280.0" y="185" text-anchor="middle">6</text><circle cx="325.0" cy="51.6" r="3.8" fill="#252525"/><text x="325.0" y="185" text-anchor="middle">7</text><circle cx="370.0" cy="48.8" r="3.8" fill="#252525"/><text x="370.0" y="185" text-anchor="middle">8</text></g></svg><figcaption class="caption">Five trials per load. Readings are averaged across the two motors, not summed. Notebook p. 132.</figcaption></figure><details class="trials"><summary>Test data</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Blocks</th>
+<th style="text-align: right;">Trial 1</th>
+<th style="text-align: right;">Trial 2</th>
+<th style="text-align: right;">Trial 3</th>
+<th style="text-align: right;">Trial 4</th>
+<th style="text-align: right;">Trial 5</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Peak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">2.68 W</td>
+<td style="text-align: right;">2.8 W</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">3.78 W</td>
+<td style="text-align: right;">3.9 W</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5.0</td>
+<td style="text-align: right;">5.2</td>
+<td style="text-align: right;">5.1</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">5.2</td>
+<td style="text-align: right;">5.16 W</td>
+<td style="text-align: right;">5.3 W</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">6.7</td>
+<td style="text-align: right;">6.6</td>
+<td style="text-align: right;">6.8</td>
+<td style="text-align: right;">6.7</td>
+<td style="text-align: right;">6.66 W</td>
+<td style="text-align: right;">6.8 W</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.1</td>
+<td style="text-align: right;">8.3</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">8.6</td>
+<td style="text-align: right;">8.5</td>
+<td style="text-align: right;">8.38 W</td>
+<td style="text-align: right;">8.6 W</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9.4</td>
+<td style="text-align: right;">9.7</td>
+<td style="text-align: right;">9.8</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">9.9</td>
+<td style="text-align: right;">9.76 W</td>
+<td style="text-align: right;">10.0 W</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10.3</td>
+<td style="text-align: right;">10.6</td>
+<td style="text-align: right;">10.7</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">10.8</td>
+<td style="text-align: right;">10.66 W</td>
+<td style="text-align: right;">10.9 W</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10.8</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">11.0</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">11.0</td>
+<td style="text-align: right;">10.92 W</td>
+<td style="text-align: right;">11.0 W</td>
+</tr>
+</tbody>
+</table>
+</div></details><p>These bench readings precede the December first-stage revisions. [p. 132]</p>
+</div><div class="substep"><h3>Competition debut and later workshop test</h3><p>At North Forsyth on December 13, we qualified 20th with a 3–3 record and placed 14th in Skills with 31 points, split 16 driver and 15 autonomous. Team 95979V received the Judges Award. We competed without the scraper, and recurring chain breaks and inconsistent autonomous execution remained problems. [pp. 136–137]</p>
+<p>On December 20 we saw blocks move inward and feed into the lower goal with the mecanum shaft. That was a workshop result after North Forsyth, not a competition result or a timed comparison. [p. 140]</p>
+</div></section><section class="step" id="next"><h2>What’s next</h2><p>I would check starting size with every mechanism installed, then retest the loaded indexer after contact to see whether the shafts stay aligned. For the mecanum stage, I would measure lower-goal hit rate and cycle time with blocks starting at the center and at both edges.</p>
+</section><p class="source-note">Source and images: <a href="../../assets/95979v-engineering-notebook.pdf" target="_blank" rel="noopener">Valkyrie Robotics 95979V engineering notebook (PDF)</a>. The Front-to-Back build is on pages 110–140.</p><nav class="prev-next" aria-label="Other builds"><a href="../vex-v5-hopper-basket/index.html">Previous: Hopper / Basket</a><a href="../../vex-push-back.html#projects">All projects</a></nav></article></main><footer class="dark"><div class="wrap foot">Andriy Plakosh · Engineering portfolio</div></footer></body></html>

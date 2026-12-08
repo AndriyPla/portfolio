@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Our first Push Back prototype tested a wide, single-motor intake and a high-capacity lift concept before packaging, loader access, and scoring time drove a rebuild."><title>Storage Lift | Andriy Plakosh</title><link rel="stylesheet" href="../../vex.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="dark"><div class="wrap nav"><a class="label" href="../../index.html">AP / Build log</a><a href="../../vex-push-back.html#projects">All projects</a></div><div class="wrap hero"><span class="label demo">V1 · VEX V5 Robotics · June 2025</span><h1>Storage Lift</h1><p class="intro">Our first Push Back prototype tested a wide, single-motor intake and a high-capacity lift concept before packaging, loader access, and scoring time drove a rebuild.</p></div></header><main class="wrap" id="content"><article class="reading" aria-label="Project write-up"><dl class="project-meta"><div><dt>Tools</dt><dd>VEX V5 Brain, V5 Smart Motor, C-channel, bearings, sprockets, roller shafts, rubber bands</dd></div><div><dt>Skills</dt><dd>Load testing, motor power measurement, CAD clearance checks</dd></div></dl><nav class="contents-nav" aria-label="On this page"><a href="#challenge">The challenge</a><a href="#process">The process</a><a href="#results">Results</a><a href="#next">What’s next</a><a href="#notebook">Notebook &amp; sources</a></nav><section class="step" id="challenge"><h2>The challenge</h2><figure class="inline-figure photo-right"><a href="../../assets/v1/p018-skills-route.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Field diagram marked with the first planned Skills route"><img src="../../assets/v1/p018-skills-route.webp" width="527" height="442" alt="Field diagram marked with the first planned Skills route" loading="lazy" decoding="async"></a><figcaption class="caption">Early route planning showed how much field travel the full-field Skills concept required. Notebook p. 18.</figcaption></figure><p>We wanted to collect a large reserve of blocks up front, then spend the rest of the match moving between goals and scoring. I compared a full-field Skills route with a shorter route that stayed mostly on one side. Both made fast collection important. The robot had to fit an 18-inch starting cube, share 88 W across driving and game mechanisms, reach three scoring heights, and still park. More storage meant more weight and less clearance near the match loaders. [pp. 9–23]</p>
+</section><section class="step" id="process"><h2>The process</h2><div class="substep"><h3>June 2: Choosing storage over a direct scoring path</h3><figure class="inline-figure photo-left"><a href="../../assets/v1/p023-storage-lift-concept.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Annotated side sketch of the Storage Lift with arrows tracing blocks"><img src="../../assets/v1/p023-storage-lift-concept.webp" width="958" height="516" alt="Annotated side sketch of the Storage Lift with arrows tracing blocks" loading="lazy" decoding="async"></a><figcaption class="caption">The concept separated intake, storage, lifting, and scoring. Notebook p. 23.</figcaption></figure><p>We compared the Storage Lift, the Hero Bot concept, and a continuous ramp. The continuous ramp gave blocks a simple path through the robot and had a favorable motor budget, but the team anticipated difficulty covering all three goal heights. The Storage Lift sketch separated collection, storage, lift, and outtake. We estimated it could carry about 22 or more blocks, which was a concept target. On June 2, I recorded our choice to prioritize carrying capacity and our plan to collect for roughly the first 10–15 seconds before working through that reserve. The additional lift and scoring mechanisms meant more packaging, more controls, and a potential power takeoff if we wanted a six-motor drive. I laid out the predicted build sequence from the drivetrain through the intake stages, lift, and programming. [pp. 22–26]</p>
+</div><div class="substep"><h3>June 3–4: Choosing and building the drivetrain</h3><figure class="inline-figure photo-right"><a href="../../assets/v1/p034-drivetrain-cad.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Isometric CAD view of the prototype drivetrain"><img src="../../assets/v1/p034-drivetrain-cad.webp" width="735" height="367" alt="Isometric CAD view of the prototype drivetrain" loading="lazy" decoding="async"></a><figcaption class="caption">The drivetrain model helped us check the wheel and brace layout before assembly. Notebook p. 34.</figcaption></figure><p>We picked a 600 RPM direct drive on 2.75″ wheels to get across the field quickly without raising the chassis. I laid out wheels, spacers, bearings, and bracing in CAD for a 30-hole (15″) chassis. At the time, we typically saw 26–28 holes (13–14″). The extra width and length were meant to make room for storage. With the model ready, the chassis went together in a few hours. [pp. 27–34]</p><div class="v1-clear"><figure class="v1-comparison"><h4>Nominal top speed by wheel setup</h4><p class="caption">Calculated wheel speed in inches per second. Not a timed run.</p><ul class="speed-bars" aria-hidden="true"><li class="chosen"><span>V1 direct drive · 2.75″</span><span class="bar-track"><i style="--fill:86.39%"></i></span><strong>86.4</strong></li><li class=""><span>480 RPM reference · 3.75″</span><span class="bar-track"><i style="--fill:94.25%"></i></span><strong>94.2</strong></li><li class=""><span>450 RPM reference · 3.75″</span><span class="bar-track"><i style="--fill:88.36%"></i></span><strong>88.4</strong></li><li class=""><span>480 RPM notebook option · 3.25″</span><span class="bar-track"><i style="--fill:81.68%"></i></span><strong>81.7</strong></li><li class=""><span>450 RPM notebook option · 3.25″</span><span class="bar-track"><i style="--fill:76.58%"></i></span><strong>76.6</strong></li><li class=""><span>200 RPM notebook option · 4″</span><span class="bar-track"><i style="--fill:41.89%"></i></span><strong>41.9</strong></li></ul><div class="table-wrap" role="region" tabindex="0" aria-label="Top-speed comparison"><table><thead><tr><th scope="col">Setup</th><th scope="col">Wheel RPM</th><th scope="col">Wheel diameter</th><th scope="col">Nominal speed</th></tr></thead><tbody><tr><th scope="row">V1 direct drive</th><td>600</td><td>2.75″</td><td>86.4 in/s</td></tr><tr><th scope="row">480 RPM reference</th><td>480</td><td>3.75″</td><td>94.2 in/s</td></tr><tr><th scope="row">450 RPM reference</th><td>450</td><td>3.75″</td><td>88.4 in/s</td></tr><tr><th scope="row">480 RPM notebook option</th><td>480</td><td>3.25″</td><td>81.7 in/s</td></tr><tr><th scope="row">450 RPM notebook option</th><td>450</td><td>3.25″</td><td>76.6 in/s</td></tr><tr><th scope="row">200 RPM notebook option</th><td>200</td><td>4″</td><td>41.9 in/s</td></tr></tbody></table></div><figcaption class="caption">Speed = π × wheel diameter × wheel RPM ÷ 60. The 3.25″ options are from the notebook; the 3.75″ setups are separate comparison baselines. The V1 formula gives 86.4 in/s.</figcaption></figure><div class="v1-comparison"><h4>What changes off the line?</h4><div class="table-wrap" role="region" tabindex="0" aria-label="Acceleration and bearings comparison"><table><thead><tr><th scope="col">Change toward V1</th><th scope="col">Effect on launch</th></tr></thead><tbody>
+<tr><th scope="row">Wheel size: 3.75″ → 2.75″</th><td><strong>+36% ideal launch force</strong> at the same axle torque. A smaller radius gives more force at the carpet: F = axle torque ÷ wheel radius.</td></tr>
+<tr><th scope="row">Gearing: 480 or 450 → 600 RPM</th><td><strong>−20% or −25% ideal axle torque</strong> if the RPM change comes from gearing the same motor for more speed.</td></tr>
+<tr><th scope="row">Gearing and wheels together</th><td><strong>About +9% versus 480 RPM; +2% versus 450 RPM</strong> in ideal launch force on 3.75″ baselines. At the same mass this is also the modeled change in initial acceleration, before traction and losses.</td></tr>
+<tr><th scope="row">Ball bearings vs. plastic bearing flats</th><td>The plastic flats spun more freely unloaded; the ball bearings worked better under load in our checks. Rolling contact can reduce loaded support friction. Direct drive separately avoids an external transmission stage. We didn’t measure a percentage for either.</td></tr>
+</tbody></table></div><p class="caption">Relative model only: same motors, equivalent motor operating point, same robot mass, ideal gearing and no tire slip. It doesn’t predict absolute acceleration or account for wheel inertia, current limits or battery sag. <a href="https://reca.lc/motors" target="_blank" rel="noopener">Compare the V5 motor curves in ReCalc</a> or <a href="https://reca.lc/linear" target="_blank" rel="noopener">explore its linear-motion model</a>. The comparison here uses nominal VEX RPM, not ReCalc’s motor free-speed estimates.</p></div></div><figure class="inline-figure photo-left"><a href="../../assets/v1/p033-parking-clearance.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Low side view of the physical chassis near the floor"><img src="../../assets/v1/p033-parking-clearance.webp" width="732" height="542" alt="Low side view of the physical chassis near the floor" loading="lazy" decoding="async"></a><figcaption class="caption">The low chassis clearance made the parking-zone lip a packaging constraint. Notebook p. 33.</figcaption></figure><p>The compact wheels left about 5/8″ of ground clearance. In CAD and on the chassis, we looked at an angled front wedge that could contact the parking-zone lip before the frame did. [p. 33]</p></div><div class="substep"><h3>June 4: Test driving across the field</h3><p>We drove across the 12-foot field with different loads, then added traction wheels and moved the ballast lower and more evenly across the chassis. The best observed response was at <strong>10–13 lb</strong>. The 6–8 lb setup had less grip, and the slowdown became more noticeable at <strong>15 lb and above</strong>. The clip shows the chassis in motion; the table is our field observation rather than telemetry. [p. 35]</p><div class="table-wrap" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr class="header">
+<th>Test condition</th>
+<th>What we saw</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6–8 lb</td>
+<td>Slightly worse performance than at moderate load. We attributed it to reduced traction.</td>
+</tr>
+<tr class="even">
+<td>10–13 lb</td>
+<td>Best observed acceleration and agility.</td>
+</tr>
+<tr class="odd">
+<td>About 14 lb</td>
+<td>Small decrease in performance.</td>
+</tr>
+<tr class="even">
+<td>15 lb and above</td>
+<td>More pronounced drop.</td>
+</tr>
+<tr class="odd">
+<td>Traction wheels and lower, more even ballast</td>
+<td>Better observed speed across the tested weight groups. The same general weight trend remained.</td>
+</tr>
+</tbody>
+</table>
+</div><figure class="test-video portrait"><video controls playsinline preload="none" width="1080" height="1920" aria-label="Drivetrain test" poster="../../assets/v1/drive-test.webp"><source src="../../assets/v1/drive-test.mp4" type="video/mp4"></video><figcaption class="caption"><strong>Drivetrain test.</strong> Prototype chassis during a field run. <a href="../../assets/v1/drive-test.mp4">Open video</a></figcaption></figure></div><div class="substep"><h3>June 5–7: Sketching the intake before building</h3><figure class="inline-figure photo-right"><a href="../../assets/v1/p045-clearance-study.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Side-view drawing showing block and roller spacing"><img src="../../assets/v1/p045-clearance-study.webp" width="444" height="455" alt="Side-view drawing showing block and roller spacing" loading="lazy" decoding="async"></a><figcaption class="caption">Side-profile CAD shows where the drums contact a block. This drawing is the June 7 clearance revision. Notebook p. 45.</figcaption></figure><p>We chose rubber-band rollers over a conveyor, rigid wheels, and flex wheels because the bands could conform to blocks coming in at different angles. Before assembly, we sketched the roller positions and checked the path in CAD. The model let us place five shafts to keep each block engaged between stages and set the spacing to grip it without squeezing it harder than needed. A vertical path also cut out a separate angled transfer stage. [pp. 36–41]</p><div class="v1-clear"><figure class="inline-figure photo-left"><a href="../../assets/v1/p041-roller-layout.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Exploded drawing of the intake’s five roller shaft positions"><img src="../../assets/v1/p041-roller-layout.webp" width="818" height="452" alt="Exploded drawing of the intake’s five roller shaft positions" loading="lazy" decoding="async"></a><figcaption class="caption">The vertical intake used five shaft positions across the frame. Notebook p. 41.</figcaption></figure></div></div><div class="substep"><h3>June 7: Building and running the intake</h3><figure class="inline-figure photo-right"><a href="../../assets/v1/p042-built-roller-stack.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Prototype intake with red sprockets and rubber-band drums"><img src="../../assets/v1/p042-built-roller-stack.webp" width="528" height="619" alt="Prototype intake with red sprockets and rubber-band drums" loading="lazy" decoding="async"></a><figcaption class="caption">One motor drove the chain-linked roller stack. Notebook p. 42.</figcaption></figure><p>We mounted five shafts between 1″ × 17.5″ C-channel side rails and linked the drums with six 6-tooth sprockets driven by one 600 RPM, 11 W motor. The build log records collecting eight or more blocks in one sequence. That’s a pickup observation, not a measured rate or the capacity of the unbuilt lift. [pp. 41–42]</p><div class="v1-clear"><figure class="test-video landscape"><video controls playsinline preload="none" width="1280" height="720" aria-label="Intake test" poster="../../assets/v1/intake-test.webp"><source src="../../assets/v1/intake-test.mp4" type="video/mp4"></video><figcaption class="caption"><strong>Intake test.</strong> The rubber-band rollers collect blocks in a practice run. <a href="../../assets/v1/intake-test.mp4">Open video</a></figcaption></figure></div></div><div class="substep"><h3>June 7: Testing intake power</h3><p>I ran the intake directly from the V5 Brain’s Devices menu and recorded five readings at each load. Mean power rose from <strong>4.06 W at one block</strong> to <strong>9.38 W at four</strong> and <strong>10.56 W at five</strong>. At five blocks, the highest reading was 10.9 W, close to the 11 W motor rating. We widened the gap in CAD to reduce how hard the drums squeezed the blocks. <span class="ref">[pp. 43–45]</span></p><figure class="chart"><div class="chart-title">Mean intake power by load</div><svg viewBox="0 0 390 208" role="img" aria-label="Mean intake power by load. Exact values in trial table." xmlns="http://www.w3.org/2000/svg"><g font-family="system-ui,sans-serif" font-size="12" fill="#333"><path d="M55 168H370" stroke="#d0d0d0"/><text x="47" y="172" text-anchor="end">0</text><path d="M55 135.25H370" stroke="#d0d0d0"/><text x="47" y="139.25" text-anchor="end">3</text><path d="M55 102.5H370" stroke="#d0d0d0"/><text x="47" y="106.5" text-anchor="end">6</text><path d="M55 69.75H370" stroke="#d0d0d0"/><text x="47" y="73.75" text-anchor="end">9</text><path d="M55 37H370" stroke="#d0d0d0"/><text x="47" y="41" text-anchor="end">12</text><path d="M55 37V168H370" fill="none" stroke="#777"/><text x="55" y="23">Power (W)</text><text x="212" y="205" text-anchor="middle">Starting blocks</text><polyline points="212.5,85.7 291.2,65.6 370.0,52.7" stroke="#252525" stroke-width="2.3" fill="none"/><circle cx="55.0" cy="123.7" r="3.8" fill="#252525"/><text x="55.0" y="185" text-anchor="middle">1</text><circle cx="212.5" cy="85.7" r="3.8" fill="#252525"/><text x="212.5" y="185" text-anchor="middle">3</text><circle cx="291.2" cy="65.6" r="3.8" fill="#252525"/><text x="291.2" y="185" text-anchor="middle">4</text><circle cx="370.0" cy="52.7" r="3.8" fill="#252525"/><text x="370.0" y="185" text-anchor="middle">5</text></g></svg><figcaption class="caption">Five trials per load. The ambiguously labeled row is in the table but omitted from the graph. Notebook pp. 44–45.</figcaption></figure><details class="trials"><summary>Test data</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr class="header">
+<th>Blocks</th>
+<th style="text-align: right;">Trial 1</th>
+<th style="text-align: right;">Trial 2</th>
+<th style="text-align: right;">Trial 3</th>
+<th style="text-align: right;">Trial 4</th>
+<th style="text-align: right;">Trial 5</th>
+<th style="text-align: right;">Mean from trials</th>
+<th style="text-align: right;">Max from trials</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">4.2</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">4.06 W</td>
+<td style="text-align: right;">4.2 W</td>
+</tr>
+<tr class="even">
+<td>Unclear†</td>
+<td style="text-align: right;">5.6</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">5.7</td>
+<td style="text-align: right;">5.9</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">5.76 W</td>
+<td style="text-align: right;">5.9 W</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">7.3</td>
+<td style="text-align: right;">7.6</td>
+<td style="text-align: right;">7.5</td>
+<td style="text-align: right;">7.7</td>
+<td style="text-align: right;">7.6</td>
+<td style="text-align: right;">7.54 W</td>
+<td style="text-align: right;">7.7 W</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: right;">9.1</td>
+<td style="text-align: right;">9.4</td>
+<td style="text-align: right;">9.3</td>
+<td style="text-align: right;">9.6</td>
+<td style="text-align: right;">9.5</td>
+<td style="text-align: right;">9.38 W</td>
+<td style="text-align: right;">9.6 W</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">10.4</td>
+<td style="text-align: right;">10.7</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">10.8</td>
+<td style="text-align: right;">10.56 W‡</td>
+<td style="text-align: right;">10.9 W‡</td>
+</tr>
+</tbody>
+</table>
+</div></details><p>† The notebook labels two rows “1 block.” The second row is retained without assuming a block count.<br />
+‡ The five readings give a mean of 10.56 W and peak of 10.9 W. [pp. 44–45]</p>
+</div></section><section class="step" id="results"><h2>Results</h2><div class="substep"><h3>June 9: Why we changed direction</h3><p>We analyzed the drive and intake tests and decided the Storage Lift wasn’t where we thought Push Back was heading. It was built around collecting for <strong>10–15 seconds</strong> and storing a projected <strong>22+ blocks</strong>. But the <strong>15″ chassis</strong> just fit the <strong>18″ starting limit</strong>, leaving no practical room for match-loader hardware. The launch felt best at <strong>10–13 lb</strong> and dropped more noticeably at <strong>15 lb+</strong>. The review already put the power takeoff at <strong>1.98 lb</strong>, roughly a fifth of our sub-10 lb target, before we committed to an upper lift structure. [pp. 23–25, 32, 35, 46–47]</p><p>A tall lift would make it harder to stop and turn without tipping. It also added a lift stroke before each score, giving opponents more time to react. The five-block intake mean was already <strong>10.56 W</strong> on an <strong>11 W</strong> motor; the intake worked, but that didn’t make the full storage-and-lift sequence competitive. We stopped before building the lift and took the drivetrain and roller lessons into the next design, where loader access and quicker scoring mattered more. [pp. 44–47]</p></div></section><section class="step" id="next"><h2>What’s next</h2><p>We carried the rubber-band rollers and load-testing approach into the Basket robot. We kept bulk storage as a goal and gave loader access and scoring flow more weight in the next architecture decision.</p>
+</section><p class="source-note" id="notebook"><a href="../../assets/95979v-engineering-notebook.pdf" target="_blank" rel="noopener">Full engineering notebook (PDF, 140 pages)</a> · Valkyrie Robotics 95979V, through December 20, 2025. V1 build and test entries are on pages 9–47. Video: team test footage supplied by Andriy.</p><nav class="prev-next" aria-label="Other builds"><a href="../../vex-push-back.html#projects">All projects</a><a href="../vex-v5-hopper-basket/index.html">Next: Hopper / Basket</a></nav></article></main><footer class="dark"><div class="wrap foot">Andriy Plakosh · Engineering portfolio</div></footer></body></html>

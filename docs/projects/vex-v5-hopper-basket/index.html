@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="We turned bulk storage into a competition robot with a gravity-fed hopper, passive match loading, a multistage intake, and sensor-based color sorting."><title>Hopper / Basket | Andriy Plakosh</title><link rel="stylesheet" href="../../vex.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="dark"><div class="wrap nav"><a class="label" href="../../index.html">AP / Build log</a><a href="../../vex-push-back.html#projects">All projects</a></div><div class="wrap hero"><span class="label demo">V2 · VEX V5 Robotics · June–November 2025</span><h1>Hopper / Basket</h1><p class="intro">We turned bulk storage into a competition robot with a gravity-fed hopper, passive match loading, a multistage intake, and sensor-based color sorting.</p></div></header><main class="wrap" id="content"><article class="reading" aria-label="Project write-up"><dl class="project-meta"><div><dt>Tools</dt><dd>Onshape, V5 inertial sensor, optical color sensor, pneumatics, polycarbonate, rubber-band drums</dd></div><div><dt>Skills</dt><dd>Mechanism testing, autonomous path development, PID tuning</dd></div></dl><nav class="contents-nav" aria-label="On this page"><a href="#challenge">The challenge</a><a href="#process">The process</a><a href="#results">Results</a><a href="#next">What’s next</a></nav><section class="step" id="challenge"><h2>The challenge</h2><p>After shelving the Storage Lift, we still believed a large reserve of blocks would give us options during a match. We needed to put that reserve on a shorter chassis, collect reliably from the field and match loaders, then send blocks to the low, middle, or high goal. Any system that required us to rearrange blocks before every score could erase the time we saved collecting in bulk. [pp. 46–51]</p>
+</section><section class="step" id="process"><h2>The process</h2><div class="substep"><h3>June: Choosing the Basket layout and building the chassis</h3><figure class="inline-figure photo-right"><a href="../../assets/v2/p057-compact-chassis-cad.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Overhead CAD view of the compact Basket drivetrain"><img src="../../assets/v2/p057-compact-chassis-cad.webp" width="470" height="539" alt="Overhead CAD view of the compact Basket drivetrain" loading="lazy" decoding="async"></a><figcaption class="caption">The team used a smaller drivetrain layout as the base for the Basket build. Notebook p. 57.</figcaption></figure><p>On June 10 our team chose the Basket Bot after comparing it with a Hero Bot and a front-to-back layout. The recorded comparison totals were 45, 44, and 41 respectively. The team treated them as design scores and favored the Basket’s combination of storage and access to multiple scoring heights. The drivetrain comparison again favored 600 RPM with 2.75-inch wheels. This time the Onshape model reduced the chassis footprint relative to V1. The builders cut and bent C-channel to accommodate ball bearings, used 2.75-inch omni and antistatic traction wheels, and placed 2-inch free-spinning supports toward the ends to limit tipping. A high-strength shaft added stiffness where a single cross-channel felt too flexible. [pp. 48–59]</p><div class="hopper-clear"><figure class="inline-figure photo-left"><a href="../../assets/v2/p058-assembled-chassis.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Side view of the assembled Basket chassis on field tiles"><img src="../../assets/v2/p058-assembled-chassis.webp" width="410" height="308" alt="Side view of the assembled Basket chassis on field tiles" loading="lazy" decoding="async"></a><figcaption class="caption">The physical chassis carried powered wheels and passive end supports. Notebook p. 58.</figcaption></figure><p>The initial drive test pulled left because low free-spinning supports pressed on the floor and unloaded the powered wheels. The builders bent the brackets upward and checked the chassis again. I documented the plan to mount the inertial sensor low and near the center for heading feedback. In our check we drove a square and observed the robot return to its starting point. That entry records a functional check with the sensor, with no error tolerance or repeated-run data. [pp. 60–61]</p></div></div><div class="substep"><h3>June: Replacing powered side rollers with a passive scraper</h3><figure class="inline-figure photo-right"><a href="../../assets/v2/p068-powered-side-rollers.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Front view of the early Basket intake with side roller assemblies"><img src="../../assets/v2/p068-powered-side-rollers.webp" width="908" height="1210" alt="Front view of the early Basket intake with side roller assemblies" loading="lazy" decoding="async"></a><figcaption class="caption">The first loader intake could change shape using pneumatics. Notebook p. 68.</figcaption></figure><p>We chose compliant rubber-band drums over a flex-wheel-only system and a straight continuous intake. The drums offered a controlled path into storage and allowed grip adjustments through band selection. The first attempt to grab blocks from the dispenser used chain-synchronized flex-wheel side rollers. Pneumatics changed the roller geometry between a funnel and a narrow loader pickup shape. With the piston fully extended, it contacted the shared pivot axle, adding drag that the 5.5 W motor could not consistently overcome. We added a standoff as a hard stop. It prevented direct contact, but the linkage still placed enough load on the axle to deflect it, and the side rollers shifted during operation. The team removed that setup after testing. We also identified that the third stage struggled to score reliably and specified a larger top drum. [pp. 62–74]</p><div class="hopper-clear"><figure class="inline-figure photo-left"><a href="../../assets/v2/p077-passive-loader-frame.webp" target="_blank" rel="noopener" aria-label="Open full-size image: CAD view showing the passive loader frame and angled supports"><img src="../../assets/v2/p077-passive-loader-frame.webp" width="830" height="374" alt="CAD view showing the passive loader frame and angled supports" loading="lazy" decoding="async"></a><figcaption class="caption">We explored adjustable mounting angles for the passive scraper. Notebook p. 77.</figcaption></figure><p>I documented the switch to a passive scraper. A beam presented at the right angle could release blocks from the loader by geometry and gravity, freeing the motor and avoiding the geared synchronization that had cost torque. Our first mounting approach with a square high-strength shaft limited the available angles. We explored standoffs inside collars so that we could set the angle more precisely. Over time those connections loosened and the loader lost alignment. [pp. 75–77]</p></div></div><div class="substep"><h3>June: Fixing the hopper feed</h3><figure class="inline-figure photo-right"><a href="../../assets/v2/p082-extendable-mesh-hopper.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Basket robot with its original black mesh hopper on the field"><img src="../../assets/v2/p082-extendable-mesh-hopper.webp" width="531" height="437" alt="Basket robot with its original black mesh hopper on the field" loading="lazy" decoding="async"></a><figcaption class="caption">The extendable prototype used mesh walls and pneumatic extension. Notebook p. 82.</figcaption></figure><p>We compared a conveyor-backed hopper, a flap-gated hopper, fixed vertical storage, and an extendable angled hopper. The team selected the angled extendable idea because of its projected capacity and adaptability. We built trapezoidal L-channel supports, connected them with pneumatic pistons, and attached mesh to form the storage walls. A sloped polycarbonate floor directed blocks toward the intake. As blocks loaded the flexible assembly, the mesh moved and tore. The extension consumed air that the loader also needed. Blocks stacked on the side walls, missed the feed roller, and sometimes jammed between drums badly enough to break rubber bands or bend shafts. [pp. 78–86]</p><div class="hopper-clear"><div class="visual-pair photo-left"><figure class="inline-figure"><a href="../../assets/v2/p084-hopper-rebuild.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Close-up of the Basket hopper rebuild on the workbench"><img src="../../assets/v2/p084-hopper-rebuild.webp" width="480" height="640" alt="Close-up of the Basket hopper rebuild on the workbench" loading="lazy" decoding="async"></a><figcaption class="caption">The revised feed path used rigid panels and fixed supports. Notebook p. 84.</figcaption></figure><figure class="inline-figure"><a href="../../assets/v2/p087-integrated-side-cad.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Side CAD view of the robot showing drum stages and the basket"><img src="../../assets/v2/p087-integrated-side-cad.webp" width="617" height="535" alt="Side CAD view of the robot showing drum stages and the basket" loading="lazy" decoding="async"></a><figcaption class="caption">The full side view shows how the basket feeds back into the roller path. Notebook p. 87.</figcaption></figure></div><p>The team rebuilt the hopper with fixed standoffs and rigid polycarbonate panels. A steeper flap led blocks toward the intake. A guard blocked the pocket between the rollers, and a powered rear drum kept the pile moving so that blocks could reach the intake. That drum ran through a chain driven by the lower intake drum. This kept the gravity feed while adding motion where blocks tended to bridge. I recorded the discharge trials to see what happened as load increased. By June 27 the team had combined the mechanisms into a whole-robot CAD model. [pp. 83–87]</p></div></div><div class="substep"><h3>Summer: Driver controls, autonomous routes, and descoring</h3><p>I documented how we grouped four independently controlled elements into functions for collecting into the basket and scoring at three heights. The elements were the first stage, counter-roller, hopper rollers, and third stage. The function for each action coordinated these elements so the driver could request the action without managing each motor independently. [p. 75]</p><figure class="inline-figure photo-right"><a href="../../assets/v2/p089-descorer.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Side view of the robot’s descorer assembly and team plate"><img src="../../assets/v2/p089-descorer.webp" width="1210" height="908" alt="Side view of the robot’s descorer assembly and team plate" loading="lazy" decoding="async"></a><figcaption class="caption">The metal extension supported a flexible polycarbonate hook. Notebook p. 89.</figcaption></figure><p>I recorded our July descorer design after we studied long-goal mechanisms used by other teams. Our version used a metal bar, standoff and bearing support, a polycarbonate hook, and rubber-band tension. Its workshop result was promising, but aligning and using it against defense was a different problem from pushing a stationary line of blocks. [pp. 88–90]</p><div class="hopper-clear"><figure class="inline-figure photo-left"><a href="../../assets/v2/p092-autonomous-pickup.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Field diagram showing the July autonomous pickup path"><img src="../../assets/v2/p092-autonomous-pickup.webp" width="699" height="737" alt="Field diagram showing the July autonomous pickup path" loading="lazy" decoding="async"></a><figcaption class="caption">The route was revised around the robot’s narrow pickup window. Notebook p. 92.</figcaption></figure><p>In July I recorded a match autonomous route that aimed to score three field blocks and a preload. The notebook models 18 points on a perfect run. When the front motor placement narrowed the pickup window, we replanned to collect the field blocks individually and avoid knocking the others away. That meant more movements and more time in a short autonomous period. I documented the team's use of PID and tuning after the build reached its working weight and balance. [pp. 91–93]</p></div><p>Our early color-sort logic let the driver select red or blue with controller feedback. I documented how a background check compared the sensor reading with the selected color. With intake held, the acceptable color moved toward the hopper. The other color triggered a different combination of roller directions until the block cleared. [pp. 94–95]</p></div><div class="substep"><h3>October: Rebuilding the loader and testing a new scoring route</h3><figure class="inline-figure photo-right"><a href="../../assets/v2/p101-rebuilt-loader.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Close view of the rebuilt match-loader assembly beneath the intake"><img src="../../assets/v2/p101-rebuilt-loader.webp" width="1210" height="908" alt="Close view of the rebuilt match-loader assembly beneath the intake" loading="lazy" decoding="async"></a><figcaption class="caption">The October rebuild addressed looseness and uneven block entry. Notebook p. 101.</figcaption></figure><p>After the East Forsyth review, the team rebuilt the mount around a high-strength T-shaft and collars and modeled the geometry to make it more repeatable to build. Pneumatics coming apart in the East Forsyth final also factored into that redesign. [pp. 75–77, 100–101]</p><div class="hopper-clear"><figure class="inline-figure photo-left"><a href="../../assets/v2/p102-later-autonomous-route.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Annotated field map for the October autonomous route"><img src="../../assets/v2/p102-later-autonomous-route.webp" width="663" height="547" alt="Annotated field map for the October autonomous route" loading="lazy" decoding="async"></a><figcaption class="caption">The October plan combined field pickups with a match-loader stop. Notebook p. 102.</figcaption></figure><p>In October the team planned a different route with three field blocks, three match-loaded blocks, and a preload, with a long-goal scoring path. Its projected scoring was recorded in the notebook, with no run-by-run verification. [pp. 91–93, 102]</p></div><div class="hopper-clear"><figure class="inline-figure photo-right"><a href="../../assets/v2/p098-piston-hood.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Two side diagrams showing the piston hood in different positions"><img src="../../assets/v2/p098-piston-hood.webp" width="819" height="284" alt="Two side diagrams showing the piston hood in different positions" loading="lazy" decoding="async"></a><figcaption class="caption">The hood changed the path a block could take at the top of the outtake. Notebook p. 98.</figcaption></figure><p>By October our design used a sensor-triggered piston hood at the outtake. With the hood down, a block continued into the high goal. Opening it redirected the block back into the basket. East Forsyth feedback described faster scoring because the driver spent less time manually ejecting the opposite color. In the later robot review, intermittent color sorting was still listed as a match problem. [pp. 94–95, 98, 100, 110]</p></div></div><div class="substep"><h3>November: Scouting at NCCA and identifying the bottleneck</h3><p>At NCCA the team still identified match descoring and slow output from the basket as major limitations. [pp. 88–90, 105–110]</p><p>At NCCA, our scouting team logged autonomous scoring, block placement by goal, and observations about drive and defense. The team organized those observations for match planning and alliance selection. Reviewing other teams helped us see what we were giving up for storage volume. A front-to-back layout could hold blocks on the driven path and start scoring as soon as it reached the goal. Our basket had to feed blocks back into the indexer on every discharge. [pp. 107–109]</p></div></section><section class="step" id="results"><h2>Results</h2><div class="substep"><h3>Hopper discharge test, June 25</h3><p>The hopper could empty a 30-block starting load on the bench, but the run got slower and less consistent as we added blocks. From 5 to 30 blocks, mean discharge time climbed from <strong>4.82 s to 24.22 s</strong> and the gap between fastest and slowest runs widened from <strong>0.5 s to 5.2 s</strong>. That describes bench discharge, not how many blocks we could hold or cycle in a match.</p><p>Each row contains five timed attempts to release all of the starting load. The exact hopper revision used for the trial is unclear.</p>
+<figure class="chart"><div class="chart-title">Mean hopper discharge time by load</div><svg viewBox="0 0 390 208" role="img" aria-label="Mean hopper discharge time by load. Exact values in trial table." xmlns="http://www.w3.org/2000/svg"><g font-family="system-ui,sans-serif" font-size="12" fill="#333"><path d="M55 168H370" stroke="#d0d0d0"/><text x="47" y="172" text-anchor="end">0</text><path d="M55 124.333H370" stroke="#d0d0d0"/><text x="47" y="128.333" text-anchor="end">10</text><path d="M55 80.6667H370" stroke="#d0d0d0"/><text x="47" y="84.6667" text-anchor="end">20</text><path d="M55 37H370" stroke="#d0d0d0"/><text x="47" y="41" text-anchor="end">30</text><path d="M55 37V168H370" fill="none" stroke="#777"/><text x="55" y="23">Time (s)</text><text x="212" y="205" text-anchor="middle">Starting blocks</text><polyline points="55.0,147.0 118.0,134.0 181.0,120.3 244.0,104.3 307.0,89.1 370.0,62.2" stroke="#252525" stroke-width="2.3" fill="none"/><circle cx="55.0" cy="147.0" r="3.8" fill="#252525"/><text x="55.0" y="185" text-anchor="middle">5</text><circle cx="118.0" cy="134.0" r="3.8" fill="#252525"/><text x="118.0" y="185" text-anchor="middle">10</text><circle cx="181.0" cy="120.3" r="3.8" fill="#252525"/><text x="181.0" y="185" text-anchor="middle">15</text><circle cx="244.0" cy="104.3" r="3.8" fill="#252525"/><text x="244.0" y="185" text-anchor="middle">20</text><circle cx="307.0" cy="89.1" r="3.8" fill="#252525"/><text x="307.0" y="185" text-anchor="middle">25</text><circle cx="370.0" cy="62.2" r="3.8" fill="#252525"/><text x="370.0" y="185" text-anchor="middle">30</text></g></svg><figcaption class="caption">Five timed attempts per load. The exact hopper revision is not identified. Notebook p. 85.</figcaption></figure><details class="trials"><summary>Test data</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Starting blocks</th>
+<th style="text-align: right;">Trial 1</th>
+<th style="text-align: right;">Trial 2</th>
+<th style="text-align: right;">Trial 3</th>
+<th style="text-align: right;">Trial 4</th>
+<th style="text-align: right;">Trial 5</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Fastest</th>
+<th style="text-align: right;">Slowest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4.6</td>
+<td style="text-align: right;">4.9</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">5.1</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">4.82 s</td>
+<td style="text-align: right;">4.6 s</td>
+<td style="text-align: right;">5.1 s</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">7.4</td>
+<td style="text-align: right;">7.9</td>
+<td style="text-align: right;">7.6</td>
+<td style="text-align: right;">8.2</td>
+<td style="text-align: right;">7.8</td>
+<td style="text-align: right;">7.78 s</td>
+<td style="text-align: right;">7.4 s</td>
+<td style="text-align: right;">8.2 s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10.3</td>
+<td style="text-align: right;">11.2</td>
+<td style="text-align: right;">10.7</td>
+<td style="text-align: right;">11.5</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">10.92 s</td>
+<td style="text-align: right;">10.3 s</td>
+<td style="text-align: right;">11.5 s</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">13.9</td>
+<td style="text-align: right;">14.8</td>
+<td style="text-align: right;">14.4</td>
+<td style="text-align: right;">15.2</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: right;">14.58 s</td>
+<td style="text-align: right;">13.9 s</td>
+<td style="text-align: right;">15.2 s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">17.1</td>
+<td style="text-align: right;">18.4</td>
+<td style="text-align: right;">17.8</td>
+<td style="text-align: right;">18.9</td>
+<td style="text-align: right;">18.2</td>
+<td style="text-align: right;">18.08 s</td>
+<td style="text-align: right;">17.1 s</td>
+<td style="text-align: right;">18.9 s</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">21.6</td>
+<td style="text-align: right;">23.4</td>
+<td style="text-align: right;">24.1</td>
+<td style="text-align: right;">26.8</td>
+<td style="text-align: right;">25.2</td>
+<td style="text-align: right;">24.22 s</td>
+<td style="text-align: right;">21.6 s</td>
+<td style="text-align: right;">26.8 s</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+</div><div class="substep"><h3>Long-goal descorer, July 15</h3><figure class="inline-figure photo-left"><a href="../../assets/v2/p090-descorer-test-setting.webp" target="_blank" rel="noopener" aria-label="Open full-size image: Overhead view of blocks lined up in a long goal"><img src="../../assets/v2/p090-descorer-test-setting.webp" width="1210" height="908" alt="Overhead view of blocks lined up in a long goal" loading="lazy" decoding="async"></a><figcaption class="caption">The bench test started with a fully loaded long goal. Notebook p. 90.</figcaption></figure><p>From a full tube of 15 blocks, the mechanism ejected the last five and redistributed the remaining blocks in the tube. There is no timing or repeat series for this test. The later match reviews are the better source for how reliably we could use the mechanism in competition. [pp. 90, 106, 110]</p>
+</div><div class="substep"><h3>Competition record</h3><figure class="hopper-scores" aria-labelledby="hopper-score-title"><h4 id="hopper-score-title">Robot Skills points by event</h4><p class="caption"><span class="hopper-key dark-key"></span> Driver <span class="hopper-key gray-key"></span> Autonomous</p><ul aria-hidden="true"><li><span>Tennessee State Fair</span><span class="hopper-track"><i style="--width:38.75%"></i><b style="--width:22.5%"></b></span><strong>49</strong></li><li><span>East Forsyth</span><span class="hopper-track"><i style="--width:43.75%"></i><b style="--width:0%"></b></span><strong>35</strong></li><li><span>Tucker</span><span class="hopper-track"><i style="--width:47.5%"></i><b style="--width:18.75%"></b></span><strong>53</strong></li><li><span>NCCA</span><span class="hopper-track"><i style="--width:72.5%"></i><b style="--width:18.75%"></b></span><strong>73</strong></li></ul><figcaption class="caption">The chart shows team scores; the table below gives the exact driver and autonomous split. Notebook pp. 96–109.</figcaption></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr class="header">
+<th>Event</th>
+<th style="text-align: right;">Qualification rank</th>
+<th>Record</th>
+<th>Skills</th>
+<th>Driver + autonomous</th>
+<th>Eliminations</th>
+<th>Team award shown</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tennessee State Fair, Aug. 17 entry</td>
+<td style="text-align: right;">4th</td>
+<td>7–1</td>
+<td>5th, 49</td>
+<td>31 + 18</td>
+<td>Unverified in notebook</td>
+<td>Unverified in notebook</td>
+</tr>
+<tr class="even">
+<td>East Forsyth, Oct. 18</td>
+<td style="text-align: right;">10th</td>
+<td>4–3</td>
+<td>5th, 35</td>
+<td>35 + 0</td>
+<td>Finals with 3536C</td>
+<td>Design Award</td>
+</tr>
+<tr class="odd">
+<td>Tucker, Oct. 25</td>
+<td style="text-align: right;">5th</td>
+<td>4–2</td>
+<td>5th, 53</td>
+<td>38 + 15</td>
+<td>Finals with 2771X</td>
+<td>Innovate Award</td>
+</tr>
+<tr class="even">
+<td>NCCA, Nov. 1</td>
+<td style="text-align: right;">4th</td>
+<td>5–1</td>
+<td>6th, 73</td>
+<td>58 + 15</td>
+<td>Finals with 3142C</td>
+<td>Judges Award</td>
+</tr>
+</tbody>
+</table>
+</div><p>Tennessee showed that working from a reserve could be effective, and exposed weak goal alignment and inconsistent autonomous execution. At East Forsyth, the team reported smooth outtake and useful sorting, with an inconsistent scraper. After the loader and autonomous work, the Skills total rose from 35 at East Forsyth to 53 at Tucker and 73 at NCCA. The driver component rose from 35 to 58 across those events, while the autonomous component went from zero to 15 and stayed at 15. The event results reflect the robot and the whole drive, programming, and scouting team. They do not isolate the effect of any single redesign. [pp. 96–109]</p>
+</div></section><section class="step" id="next"><h2>What’s next</h2><p>We used the NCCA review to start a cleaner scoring path. I wanted to preserve fast collection and the heading tests that worked, while reducing the time spent feeding blocks out of storage and getting aligned.</p>
+</section><p class="source-note">Source and images: <a href="../../assets/95979v-engineering-notebook.pdf" target="_blank" rel="noopener">Valkyrie Robotics 95979V engineering notebook (PDF)</a>. The Basket build is on pages 48–109, with the transition on page 110.</p><nav class="prev-next" aria-label="Other builds"><a href="../vex-v5-storage-lift/index.html">Previous: Storage Lift</a><a href="../vex-v5-front-to-back/index.html">Next: Front-to-Back / Ruiguan</a></nav></article></main><footer class="dark"><div class="wrap foot">Andriy Plakosh · Engineering portfolio</div></footer></body></html>
